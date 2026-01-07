@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LAB C — Puzzle z mapy</title>
+
+    <!-- Leaflet -->
+    <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+            crossorigin=""
+    />
+
+    <style>
+        body { font-family: Arial, sans-serif; margin: 16px; }
+        .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+        button { padding: 8px 10px; cursor: pointer; }
+        #coords { font-size: 14px; color: #333; }
+
+        .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+        #map { height: 420px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+
+        .panel { border: 1px solid #ddd; border-radius: 8px; padding: 10px; }
+        .panel h3 { margin: 0 0 8px; font-size: 16px; }
+
+        #rasterWrap { display: grid; gap: 8px; }
+        #rasterPreview { width: 100%; max-width: 520px; border: 1px dashed #aaa; border-radius: 6px; }
+
+        .puzzle-area { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+        #tray, #board { min-height: 280px; border: 1px solid #ddd; border-radius: 8px; padding: 10px; }
+
+        #boardGrid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .cell {
+            aspect-ratio: 1 / 1;
+            border: 1px dashed #bbb;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            background: #fafafa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cell.good { border-style: solid; border-color: #2e7d32; }
+        .cell.bad  { border-style: solid; border-color: #c62828; }
+
+        .tile {
+            width: 100%;
+            height: 100%;
+            border-radius: 6px;
+            border: 1px solid rgba(0,0,0,0.15);
+            background: white;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .tile:active { cursor: grabbing; }
+
+        #trayTiles {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .hint { font-size: 13px; color: #555; margin: 6px 0 0; }
+    </style>
+</head>
+
+<body>
+<div class="toolbar">
+    <button id="btnLoc">Moja lokalizacja</button>
+    <button id="btnExport">Pobierz mapę</button>
+    <span id="coords"></span>
+</div>
+
+<div class="layout">
+    <div id="map"></div>
+
+    <div class="panel" id="rasterWrap">
+        <h3>Raster (canvas) z mapy</h3>
+        <canvas id="rasterPreview" width="512" height="512"></canvas>
+
+    </div>
+</div>
+
+<div class="puzzle-area">
+    <div class="panel">
+        <h3>Rozsypane puzzle</h3>
+        <div id="tray">
+            <div id="trayTiles"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Miejsce układania</h3>
+        <div id="board">
+            <div id="boardGrid"></div>
+        </div>
+        </div>
+</div>
+
+<!-- Leaflet -->
+<script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+></script>
+
+<!-- leaflet-image (export mapy do canvas) -->
+<script src="https://unpkg.com/leaflet-image/leaflet-image.js"></script>
+<!--
+
+
+-->
+<script src="script.js"></script>
+</body>
+</html>
